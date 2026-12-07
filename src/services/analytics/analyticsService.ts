@@ -28,11 +28,15 @@ export type { TrendDirection, RecoveryPhase, EmotionalTheme, RecoveryMetrics };
 // Mood Trends Types (existing)
 // ============================================
 
-export type MoodLevel = 'very_sad' | 'sad' | 'neutral' | 'happy' | 'very_happy';
+/**
+ * Analytics-specific mood scale (5-point Likert).
+ * Different from journal MoodLevel which uses emotional labels.
+ */
+export type AnalyticsMoodLevel = 'very_sad' | 'sad' | 'neutral' | 'happy' | 'very_happy';
 
 export interface MoodDataPoint {
   date: string;
-  mood: MoodLevel | string;
+  mood: AnalyticsMoodLevel | string;
   moodScore?: number;
   entryId: string;
   hopeLevel?: number;

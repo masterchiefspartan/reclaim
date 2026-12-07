@@ -13,6 +13,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 
 import type { RootStackParamList } from '@/navigation/types';
 import type { RecoveryFramework, FrameworkSuggestion, PerspectiveId } from '@/types/frameworks';
+import type { AppTheme } from '@/theme';
 import { useAppTheme } from '@/hooks/useAppTheme';
 import { frameworkList, frameworkCategories, aiPerspectives } from '@/data/frameworks';
 
@@ -237,7 +238,7 @@ interface FrameworkCardProps {
   isRecommended?: boolean;
   reason?: string;
   compact?: boolean;
-  theme: any;
+  theme: AppTheme;
 }
 
 const FrameworkCard: React.FC<FrameworkCardProps> = ({
@@ -355,8 +356,67 @@ function getDefaultSuggestions(): FrameworkSuggestion[] {
 // ============================================================================
 
 const styles = StyleSheet.create({
+  cardContent: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  cardMeta: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 4,
+  },
+  cardText: {
+    flex: 1,
+  },
+  categoryDescription: {
+    fontSize: 14,
+    marginBottom: 12,
+    paddingHorizontal: 16,
+  },
+  categoryGroup: {
+    marginBottom: 24,
+    paddingHorizontal: 8,
+  },
+  categoryTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    marginBottom: 4,
+    paddingHorizontal: 16,
+  },
+  closeButton: {
+    padding: 4,
+  },
+  compactCard: {
+    padding: 12,
+  },
+  compactName: {
+    fontSize: 15,
+  },
   container: {
     flex: 1,
+  },
+  durationText: {
+    fontSize: 13,
+  },
+  frameworkCard: {
+    borderRadius: 12,
+    elevation: 2,
+    marginBottom: 8,
+    marginHorizontal: 16,
+    padding: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+  },
+  frameworkDescription: {
+    fontSize: 14,
+    lineHeight: 18,
+  },
+  frameworkName: {
+    fontSize: 16,
+    fontWeight: '600',
+    marginBottom: 2,
   },
   header: {
     alignItems: 'center',
@@ -367,49 +427,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
   },
-  closeButton: {
-    padding: 4,
-  },
   headerTitle: {
     fontSize: 17,
     fontWeight: '600',
   },
-  placeholder: {
-    width: 32,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingBottom: 40,
-  },
-  titleSection: {
-    padding: 24,
-    paddingBottom: 16,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: '700',
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 16,
-    lineHeight: 22,
-  },
-  // Perspective Selector
-  perspectiveSelector: {
+  iconContainer: {
     alignItems: 'center',
     borderRadius: 12,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 8,
-    marginHorizontal: 16,
-    padding: 12,
-  },
-  perspectiveLeft: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 12,
+    height: 44,
+    justifyContent: 'center',
+    marginRight: 12,
+    width: 44,
   },
   perspectiveIcon: {
     alignItems: 'center',
@@ -422,15 +450,20 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginBottom: 2,
   },
-  perspectiveName: {
-    fontSize: 15,
-    fontWeight: '600',
+  perspectiveLeft: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 12,
   },
   perspectiveList: {
     borderRadius: 12,
     marginBottom: 16,
     marginHorizontal: 16,
     overflow: 'hidden',
+  },
+  perspectiveName: {
+    fontSize: 15,
+    fontWeight: '600',
   },
   perspectiveOption: {
     alignItems: 'center',
@@ -439,8 +472,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     padding: 12,
   },
-  perspectiveOptionSelected: {
-    backgroundColor: '#F8F9FA',
+  perspectiveOptionDesc: {
+    fontSize: 12,
+    marginTop: 2,
   },
   perspectiveOptionIcon: {
     alignItems: 'center',
@@ -450,16 +484,27 @@ const styles = StyleSheet.create({
     marginRight: 12,
     width: 32,
   },
-  perspectiveOptionText: {
-    flex: 1,
-  },
   perspectiveOptionName: {
     fontSize: 14,
     fontWeight: '500',
   },
-  perspectiveOptionDesc: {
-    fontSize: 12,
-    marginTop: 2,
+  perspectiveOptionSelected: {
+    backgroundColor: '#F8F9FA',
+  },
+  perspectiveOptionText: {
+    flex: 1,
+  },
+  perspectiveSelector: {
+    alignItems: 'center',
+    borderRadius: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 8,
+    marginHorizontal: 16,
+    padding: 12,
+  },
+  placeholder: {
+    width: 32,
   },
   premiumBadge: {
     alignItems: 'center',
@@ -476,24 +521,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '500',
   },
-  // Sections
-  section: {
-    marginTop: 16,
-  },
-  sectionLabel: {
-    fontSize: 12,
-    fontWeight: '600',
-    letterSpacing: 0.5,
-    marginBottom: 12,
-    paddingHorizontal: 24,
-  },
-  // Quick options
-  quickGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    paddingHorizontal: 20,
-  },
   quickChip: {
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
@@ -508,79 +535,48 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
   },
-  // Category groups
-  categoryGroup: {
-    marginBottom: 24,
-    paddingHorizontal: 8,
-  },
-  categoryTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    marginBottom: 4,
-    paddingHorizontal: 16,
-  },
-  categoryDescription: {
-    fontSize: 14,
-    marginBottom: 12,
-    paddingHorizontal: 16,
-  },
-  // Framework cards
-  frameworkCard: {
-    borderRadius: 12,
-    elevation: 2,
-    marginBottom: 8,
-    marginHorizontal: 16,
-    padding: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 3,
-  },
-  recommendedCard: {
-    borderWidth: 2,
-  },
-  compactCard: {
-    padding: 12,
-  },
-  cardContent: {
-    alignItems: 'center',
+  quickGrid: {
     flexDirection: 'row',
-  },
-  iconContainer: {
-    alignItems: 'center',
-    borderRadius: 12,
-    height: 44,
-    justifyContent: 'center',
-    marginRight: 12,
-    width: 44,
-  },
-  cardText: {
-    flex: 1,
-  },
-  frameworkName: {
-    fontSize: 16,
-    fontWeight: '600',
-    marginBottom: 2,
-  },
-  compactName: {
-    fontSize: 15,
-  },
-  frameworkDescription: {
-    fontSize: 14,
-    lineHeight: 18,
+    flexWrap: 'wrap',
+    gap: 8,
+    paddingHorizontal: 20,
   },
   reasonText: {
     fontSize: 13,
     fontWeight: '500',
     marginTop: 4,
   },
-  cardMeta: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 4,
+  recommendedCard: {
+    borderWidth: 2,
   },
-  durationText: {
-    fontSize: 13,
+  scrollContent: {
+    paddingBottom: 40,
+  },
+  scrollView: {
+    flex: 1,
+  },
+  section: {
+    marginTop: 16,
+  },
+  sectionLabel: {
+    fontSize: 12,
+    fontWeight: '600',
+    letterSpacing: 0.5,
+    marginBottom: 12,
+    paddingHorizontal: 24,
+  },
+  subtitle: {
+    fontSize: 16,
+    lineHeight: 22,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: '700',
+    marginBottom: 8,
+  },
+  titleSection: {
+    padding: 24,
+    paddingBottom: 16,
   },
 });
 

@@ -159,7 +159,8 @@ export const onEntryTranscribed = functions.firestore
       const userData = userDoc.data();
 
       const userContext = {
-        recoveryType: userData?.recoveryContext?.injuryDescription || userData?.recoveryContext?.injuryType,
+        recoveryType:
+          userData?.recoveryContext?.injuryDescription || userData?.recoveryContext?.injuryType,
         weeksIntoRecovery: userData?.recoveryContext?.weeksIntoRecovery,
         userName: userData?.displayName,
       };
@@ -388,15 +389,12 @@ export const getConversationResponseFn = functions.https.onCall(
       maxLength: MAX_MESSAGE_LENGTH,
     })!;
 
-    const conversationHistory = validateArray<ValidatedConversationTurn>(
-      data?.conversationHistory,
-      'conversationHistory',
-      {
+    const conversationHistory =
+      validateArray<ValidatedConversationTurn>(data?.conversationHistory, 'conversationHistory', {
         required: false,
         maxLength: MAX_CONVERSATION_HISTORY,
         itemValidator: validateConversationTurn,
-      }
-    ) || [];
+      }) || [];
 
     // Sanitize user context
     const userContext = data?.userContext
@@ -488,12 +486,13 @@ export const getMoodTrends = functions.https.onCall(
     }
 
     // Validate days parameter
-    const days = validateNumber(data?.days, 'days', {
-      required: false,
-      min: 1,
-      max: 365,
-      integer: true,
-    }) || 30;
+    const days =
+      validateNumber(data?.days, 'days', {
+        required: false,
+        min: 1,
+        max: 365,
+        integer: true,
+      }) || 30;
 
     // Fetch entries for the period
     const entries = await fetchEntriesForPeriod(userId, days);

@@ -63,7 +63,7 @@ try {
         // eslint-disable-next-line no-console
         console.warn('[Firebase] Auth initialized without persistent storage');
       }
-    } catch (_) {
+    } catch {
       // Fallback: Auth might already be initialized (hot reload case)
       // This can happen during development with Fast Refresh
       // eslint-disable-next-line no-console

@@ -14,6 +14,7 @@
 This document contains Product Requirement Documents for all critical features needed before MVP launch. Features are prioritized by business impact and technical dependencies.
 
 **Critical Path to Launch:**
+
 1. Paywall Purchase Flow (monetization - can't launch without revenue)
 2. Offline Support & Error Recovery (data safety - user trust)
 3. Dashboard Analytics Display (retention - core value demonstration)
@@ -28,21 +29,25 @@ This document contains Product Requirement Documents for all critical features n
 ## Table of Contents
 
 ### Tier 1: Launch Blockers (Must Have)
+
 1. [PRD 1: Paywall Purchase Flow (Complete)](#prd-1-paywall-purchase-flow-complete)
 2. [PRD 2: Offline Support & Error Recovery](#prd-2-offline-support--error-recovery)
 3. [PRD 3: Dashboard Analytics Integration](#prd-3-dashboard-analytics-integration)
 
 ### Tier 2: Core Experience (Should Have)
+
 4. [PRD 4: Real-time Transcription UI](#prd-4-real-time-transcription-ui)
 5. [PRD 5: Recovery Phase Intelligence](#prd-5-recovery-phase-intelligence)
 6. [PRD 6: Notification System](#prd-6-notification-system)
 
 ### Tier 3: Quality & Measurement (Important)
+
 7. [PRD 7: Analytics & Crash Reporting](#prd-7-analytics--crash-reporting)
 8. [PRD 8: Milestone & Celebration System](#prd-8-milestone--celebration-system)
 9. [PRD 9: Standardized Empty/Error State Components](#prd-9-standardized-emptyerror-state-components)
 
 ### Tier 4: Security & Polish
+
 10. [PRD 10: API Security Hardening](#prd-10-api-security-hardening)
 11. [PRD 11: Type Safety & Shared Contracts](#prd-11-type-safety--shared-contracts)
 
@@ -65,6 +70,7 @@ As a new user, I want to subscribe to the app after seeing the value proposition
 ## 3. Current State Analysis
 
 **What Exists:**
+
 - ✅ RevenueCat SDK integrated (`src/services/subscription/revenueCatService.ts`)
 - ✅ `useSubscription` hook with purchase/restore methods
 - ✅ `RevenueCatProvider` context
@@ -72,6 +78,7 @@ As a new user, I want to subscribe to the app after seeing the value proposition
 - ✅ Subscription types defined
 
 **What's Missing:**
+
 - ❌ PaywallScreen doesn't call purchase methods
 - ❌ No loading/error states during purchase
 - ❌ No server-side purchase validation
@@ -219,11 +226,13 @@ As a user recording a voice journal in a location with poor internet, I want my 
 ## 3. Current State Analysis
 
 **What Exists:**
+
 - ✅ Audio recording works locally
 - ✅ Firebase Storage upload capability
 - ✅ Backend processing triggers
 
 **What's Missing:**
+
 - ❌ No local audio storage queue
 - ❌ No network state detection
 - ❌ No retry mechanism for failed uploads
@@ -325,7 +334,7 @@ class OfflineQueueService {
 
   async processQueue(): Promise<void> {
     if (this.isProcessing || this.queue.length === 0) return;
-    
+
     const netState = await NetInfo.fetch();
     if (!netState.isConnected) return;
 
@@ -345,12 +354,12 @@ class OfflineQueueService {
         entry.retryCount++;
         entry.lastRetryAt = new Date().toISOString();
         entry.error = error instanceof Error ? error.message : 'Upload failed';
-        
+
         if (entry.retryCount >= MAX_RETRIES) {
           // Keep in queue but mark as permanently failed
           entry.status = 'failed';
         }
-        
+
         await this.persist();
         this.notifyListeners();
 
@@ -458,11 +467,13 @@ As a recovering user, I want to see my mood trends and progress over time so tha
 ## 3. Current State Analysis
 
 **What Exists:**
+
 - ✅ Backend functions: `getMoodTrends`, `getInsightsSummary`, `getRecoveryProgress`, `getPatternInsights`, `getWeeklySummary`
 - ✅ DashboardScreen with basic UI structure
 - ✅ Analytics types defined in backend
 
 **What's Missing:**
+
 - ❌ DashboardScreen doesn't call backend functions
 - ❌ No mood trend chart visualization
 - ❌ No insights display
@@ -595,13 +606,13 @@ export function useDashboardAnalytics(days: number = 30) {
   const fetchData = useCallback(async () => {
     setIsLoading(true);
     setError(null);
-    
+
     try {
       const [moodData, insightsData] = await Promise.all([
         fetchMoodTrends(days),
         fetchInsightsSummary(days),
       ]);
-      
+
       setMoodTrends(moodData);
       setInsights(insightsData);
     } catch (err) {
@@ -723,11 +734,13 @@ As a user recording a voice journal, I want to see my words appear on screen as 
 ## 3. Current State Analysis
 
 **What Exists:**
+
 - ✅ Deepgram streaming for Voice Conversation (`deepgramStream.ts`)
 - ✅ Voice recording via expo-av
 - ✅ Backend batch transcription
 
 **What's Missing:**
+
 - ❌ VoiceJournalScreen doesn't show real-time transcript
 - ❌ No streaming transcription for journaling flow
 - ❌ User sees nothing until recording stops
@@ -802,7 +815,7 @@ export const LiveTranscript: React.FC<LiveTranscriptProps> = ({
           </View>
         )}
       </View>
-      
+
       <ScrollView
         ref={scrollViewRef}
         style={styles.scrollView}
@@ -813,14 +826,14 @@ export const LiveTranscript: React.FC<LiveTranscriptProps> = ({
           {transcript}
           <AppText style={styles.interim}>{interimTranscript}</AppText>
         </AppText>
-        
+
         {!transcript && !interimTranscript && isListening && (
           <AppText style={styles.placeholder}>
             Start speaking and your words will appear here...
           </AppText>
         )}
       </ScrollView>
-      
+
       {error && (
         <View style={styles.errorBanner}>
           <Feather name="alert-circle" size={16} color={theme.colors.error} />
@@ -847,7 +860,7 @@ export function useRealtimeTranscription() {
     try {
       // Get streaming tokens
       const { deepgramApiKey } = await getStreamingTokens();
-      
+
       const ws = new WebSocket(
         `wss://api.deepgram.com/v1/listen?model=nova-2&language=en-US&smart_format=true&interim_results=true&punctuate=true`,
         ['token', deepgramApiKey]
@@ -858,10 +871,10 @@ export function useRealtimeTranscription() {
         setError(null);
       };
 
-      ws.onmessage = (event) => {
+      ws.onmessage = event => {
         const data = JSON.parse(event.data);
         const text = data.channel?.alternatives?.[0]?.transcript || '';
-        
+
         if (data.is_final) {
           setTranscript(prev => prev + text + ' ');
           setInterimTranscript('');
@@ -951,11 +964,13 @@ As a user who is 3 weeks post-surgery, I want the app to understand that Week 3 
 ## 3. Current State Analysis
 
 **What Exists:**
+
 - ✅ User's `surgeryDate` captured in profile
 - ✅ `weeksIntoRecovery` calculated in backend
 - ✅ `userContext` passed to Claude for responses
 
 **What's Missing:**
+
 - ❌ No phase-specific prompts on HomeScreen
 - ❌ No adaptive guided check-in questions
 - ❌ No phase milestones (Week 1, Week 4, Month 2, etc.)
@@ -975,13 +990,13 @@ As a user who is 3 weeks post-surgery, I want the app to understand that Week 3 
 
 ### Recovery Phases
 
-| Phase | Weeks | Characteristics | Prompt Focus |
-|-------|-------|-----------------|--------------|
-| Acute | 0-2 | Pain, immobility, dependence | Pain management, accepting help |
-| Early | 2-4 | Reality hits, motivation drops | Persistence, small wins |
-| Middle | 4-8 | Slow progress, frustration | Patience, celebrating progress |
-| Late | 8-12 | See improvement, fear of reinjury | Confidence, future planning |
-| Maintenance | 12+ | Return to normal, fear recurrence | Habits, prevention |
+| Phase       | Weeks | Characteristics                   | Prompt Focus                    |
+| ----------- | ----- | --------------------------------- | ------------------------------- |
+| Acute       | 0-2   | Pain, immobility, dependence      | Pain management, accepting help |
+| Early       | 2-4   | Reality hits, motivation drops    | Persistence, small wins         |
+| Middle      | 4-8   | Slow progress, frustration        | Patience, celebrating progress  |
+| Late        | 8-12  | See improvement, fear of reinjury | Confidence, future planning     |
+| Maintenance | 12+   | Return to normal, fear recurrence | Habits, prevention              |
 
 ## 5. Technical Specification
 
@@ -1057,33 +1072,33 @@ export function calculateRecoveryPhase(surgeryDate: Date): RecoveryPhaseInfo {
 // src/config/recoveryPrompts.ts
 export const RECOVERY_PROMPTS: Record<RecoveryPhase, string[]> = {
   acute: [
-    "How is your pain today compared to yesterday?",
+    'How is your pain today compared to yesterday?',
     "What's one thing someone did that helped you today?",
-    "How are you handling the dependency on others?",
+    'How are you handling the dependency on others?',
     "What's been the hardest part of these first days?",
   ],
   early: [
-    "What small victory can you celebrate today?",
-    "How did PT go? What emotions came up?",
-    "When do you feel most discouraged? Most hopeful?",
-    "What helps you push through the tough moments?",
+    'What small victory can you celebrate today?',
+    'How did PT go? What emotions came up?',
+    'When do you feel most discouraged? Most hopeful?',
+    'What helps you push through the tough moments?',
   ],
   middle: [
-    "What progress have you noticed this week?",
-    "How do you handle the frustration of slow progress?",
-    "What has surprised you about your recovery?",
+    'What progress have you noticed this week?',
+    'How do you handle the frustration of slow progress?',
+    'What has surprised you about your recovery?',
     "What's one thing you can do now that you couldn't before?",
   ],
   late: [
-    "What activities are you looking forward to returning to?",
-    "How has this experience changed your perspective?",
-    "What fears do you have about reinjury?",
-    "What advice would you give yourself from Week 1?",
+    'What activities are you looking forward to returning to?',
+    'How has this experience changed your perspective?',
+    'What fears do you have about reinjury?',
+    'What advice would you give yourself from Week 1?',
   ],
   maintenance: [
-    "How are you maintaining the habits you built?",
-    "What lessons from recovery are you carrying forward?",
-    "How do you handle setback fears?",
+    'How are you maintaining the habits you built?',
+    'What lessons from recovery are you carrying forward?',
+    'How do you handle setback fears?',
     "What does 'recovered' mean to you now?",
   ],
 };
@@ -1100,10 +1115,10 @@ export const RecoveryPhaseCard: React.FC<{ phaseInfo: RecoveryPhaseInfo }> = ({ 
         <AppText style={styles.weekLabel}>Week {phaseInfo.weekNumber + 1}</AppText>
         <AppText style={styles.dayLabel}>Day {phaseInfo.dayNumber + 1}</AppText>
       </View>
-      
+
       <AppText style={styles.phaseName}>{phaseInfo.phaseName}</AppText>
       <AppText style={styles.description}>{phaseInfo.phaseDescription}</AppText>
-      
+
       <View style={styles.progressBar}>
         <View style={[styles.progressFill, { width: `${getPhaseProgress(phaseInfo)}%` }]} />
       </View>
@@ -1149,11 +1164,13 @@ As a user recovering from surgery, I want to receive a gentle reminder each morn
 ## 3. Current State Analysis
 
 **What Exists:**
+
 - ✅ Notification permissions requested
 - ✅ Settings toggle for notifications
 - ✅ expo-notifications available
 
 **What's Missing:**
+
 - ❌ No notification scheduling
 - ❌ No reminder time preference storage
 - ❌ No notification content personalization
@@ -1216,7 +1233,7 @@ class NotificationService {
     await Notifications.cancelScheduledNotificationAsync('daily-reminder');
 
     const [hours, minutes] = time.split(':').map(Number);
-    
+
     const trigger: Notifications.DailyTriggerInput = {
       type: Notifications.SchedulableTriggerInputTypes.DAILY,
       hour: hours,
@@ -1228,7 +1245,7 @@ class NotificationService {
     await Notifications.scheduleNotificationAsync({
       identifier: 'daily-reminder',
       content: {
-        title: "Time for your check-in ☀️",
+        title: 'Time for your check-in ☀️',
         body: message,
         data: { screen: 'VoiceJournal' },
       },
@@ -1327,18 +1344,18 @@ As the product team, we need to track key metrics (paywall conversion, day 2 ret
 
 ### Events to Track
 
-| Event | Properties | Purpose |
-|-------|------------|---------|
-| `app_opened` | source (notification, organic) | Engagement |
-| `onboarding_step_viewed` | step_name | Funnel |
-| `paywall_viewed` | - | Conversion |
-| `purchase_initiated` | product_id | Revenue |
-| `purchase_completed` | product_id, price | Revenue |
-| `recording_started` | type (free, guided) | Engagement |
-| `recording_completed` | duration_seconds | Engagement |
-| `entry_saved` | mood, check_in_type | Retention |
-| `dashboard_viewed` | days_selected | Engagement |
-| `error_occurred` | error_type, screen | Quality |
+| Event                    | Properties                     | Purpose    |
+| ------------------------ | ------------------------------ | ---------- |
+| `app_opened`             | source (notification, organic) | Engagement |
+| `onboarding_step_viewed` | step_name                      | Funnel     |
+| `paywall_viewed`         | -                              | Conversion |
+| `purchase_initiated`     | product_id                     | Revenue    |
+| `purchase_completed`     | product_id, price              | Revenue    |
+| `recording_started`      | type (free, guided)            | Engagement |
+| `recording_completed`    | duration_seconds               | Engagement |
+| `entry_saved`            | mood, check_in_type            | Retention  |
+| `dashboard_viewed`       | days_selected                  | Engagement |
+| `error_occurred`         | error_type, screen             | Quality    |
 
 ### Crash Reporting
 
@@ -1358,11 +1375,13 @@ As the product team, we need to track key metrics (paywall conversion, day 2 ret
 ### Implementation Options
 
 **Option A: Firebase Analytics + Crashlytics (Recommended for MVP)**
+
 - Free
 - Already have Firebase
 - Good enough for launch
 
 **Option B: Mixpanel + Sentry**
+
 - Better analytics UI
 - More expensive
 - Consider post-launch
@@ -1383,7 +1402,7 @@ class AnalyticsService {
   async setUser(userId: string, properties?: Record<string, string>): Promise<void> {
     await analytics().setUserId(userId);
     await crashlytics().setUserId(userId);
-    
+
     if (properties) {
       await analytics().setUserProperties(properties);
       Object.entries(properties).forEach(([key, value]) => {
@@ -1445,17 +1464,17 @@ As a user, I want to be celebrated when I reach milestones (7-day streak, 30 ent
 
 ### Milestones to Track
 
-| Milestone | Trigger | Celebration |
-|-----------|---------|-------------|
-| First Entry | Complete first journal | Full screen celebration |
-| 3-Day Streak | 3 consecutive days | Toast + badge |
-| 7-Day Warrior | 7-day streak | Full screen + badge |
-| 2-Week Champion | 14-day streak | Full screen + badge |
-| Month Master | 30-day streak | Full screen + badge |
-| 50 Entries | 50 total entries | Toast + badge |
-| 100 Entries | 100 total entries | Full screen + badge |
-| Week 4 Complete | 4 weeks into recovery | Phase celebration |
-| Month 2 Complete | 8 weeks into recovery | Phase celebration |
+| Milestone        | Trigger                | Celebration             |
+| ---------------- | ---------------------- | ----------------------- |
+| First Entry      | Complete first journal | Full screen celebration |
+| 3-Day Streak     | 3 consecutive days     | Toast + badge           |
+| 7-Day Warrior    | 7-day streak           | Full screen + badge     |
+| 2-Week Champion  | 14-day streak          | Full screen + badge     |
+| Month Master     | 30-day streak          | Full screen + badge     |
+| 50 Entries       | 50 total entries       | Toast + badge           |
+| 100 Entries      | 100 total entries      | Full screen + badge     |
+| Week 4 Complete  | 4 weeks into recovery  | Phase celebration       |
+| Month 2 Complete | 8 weeks into recovery  | Phase celebration       |
 
 ### Functional Requirements
 
@@ -1511,7 +1530,7 @@ export const MILESTONES: MilestoneDefinition[] = [
   {
     id: 'streak_7',
     title: '7-Day Warrior',
-    description: "A full week of consistency!",
+    description: 'A full week of consistency!',
     icon: '⚔️',
     type: 'streak',
     threshold: 7,
@@ -1587,6 +1606,7 @@ Create reusable, consistent UI components for empty states and error states acro
 ## 2. Current State
 
 **Partially Implemented:**
+
 - `src/components/common/EmptyState.tsx` ✅
 - `src/components/common/ErrorState.tsx` ✅
 - `src/components/common/LoadingState.tsx` ✅
@@ -1594,6 +1614,7 @@ Create reusable, consistent UI components for empty states and error states acro
 - `src/components/common/StateContainer.tsx` ✅
 
 **Remaining:**
+
 - [ ] Integrate into JournalListScreen
 - [ ] Integrate into DashboardScreen
 - [ ] Integrate into EntryDetailScreen
@@ -1640,12 +1661,12 @@ Keep current approach but add aggressive rate limiting and usage alerts.
 // Update getStreamingTokens to use temporary keys
 export const getStreamingTokens = functions.https.onCall(async (data, context) => {
   const userId = requireAuth(context);
-  
+
   // Generate temporary Deepgram key
   const response = await fetch('https://api.deepgram.com/v1/projects/{projectId}/keys', {
     method: 'POST',
     headers: {
-      'Authorization': `Token ${process.env.DEEPGRAM_API_KEY}`,
+      Authorization: `Token ${process.env.DEEPGRAM_API_KEY}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
@@ -1654,9 +1675,9 @@ export const getStreamingTokens = functions.https.onCall(async (data, context) =
       time_to_live_in_seconds: 3600, // 1 hour
     }),
   });
-  
+
   const tempKey = await response.json();
-  
+
   return {
     deepgramApiKey: tempKey.key,
     expiresAt: Date.now() + 3600 * 1000,
@@ -1683,6 +1704,7 @@ Establish a single source of truth for TypeScript types shared between frontend 
 ## 2. Current Issue
 
 Types are duplicated/split:
+
 - `shared/types.ts` (basic types)
 - `functions/src/types/shared.ts` (backend types)
 - `functions/src/types/analytics.ts` (analytics types)
@@ -1755,50 +1777,54 @@ export interface JournalEntry {
 
 ## Must Complete Before Launch
 
-| PRD | Feature | Effort | Impact | Priority |
-|-----|---------|--------|--------|----------|
-| 1 | Paywall Purchase Flow | Medium | Critical | P0 |
-| 2 | Offline Support | High | Critical | P0 |
-| 3 | Dashboard Analytics | Medium | High | P0 |
+| PRD | Feature               | Effort | Impact   | Priority |
+| --- | --------------------- | ------ | -------- | -------- |
+| 1   | Paywall Purchase Flow | Medium | Critical | P0       |
+| 2   | Offline Support       | High   | Critical | P0       |
+| 3   | Dashboard Analytics   | Medium | High     | P0       |
 
 ## Should Complete Before Launch
 
-| PRD | Feature | Effort | Impact | Priority |
-|-----|---------|--------|--------|----------|
-| 4 | Real-time Transcription | Medium | High | P1 |
-| 5 | Recovery Phase Intelligence | Medium | High | P1 |
-| 6 | Notification System | Medium | Medium | P1 |
+| PRD | Feature                     | Effort | Impact | Priority |
+| --- | --------------------------- | ------ | ------ | -------- |
+| 4   | Real-time Transcription     | Medium | High   | P1       |
+| 5   | Recovery Phase Intelligence | Medium | High   | P1       |
+| 6   | Notification System         | Medium | Medium | P1       |
 
 ## Complete During Beta
 
-| PRD | Feature | Effort | Impact | Priority |
-|-----|---------|--------|--------|----------|
-| 7 | Analytics & Crash Reporting | Low | Medium | P2 |
-| 8 | Milestone System | Medium | Medium | P2 |
-| 9 | Empty/Error States | Low | Low | P2 |
-| 10 | API Security | Medium | Medium | P2 |
-| 11 | Type Safety | Low | Low | P2 |
+| PRD | Feature                     | Effort | Impact | Priority |
+| --- | --------------------------- | ------ | ------ | -------- |
+| 7   | Analytics & Crash Reporting | Low    | Medium | P2       |
+| 8   | Milestone System            | Medium | Medium | P2       |
+| 9   | Empty/Error States          | Low    | Low    | P2       |
+| 10  | API Security                | Medium | Medium | P2       |
+| 11  | Type Safety                 | Low    | Low    | P2       |
 
 ---
 
 ## Recommended Sprint Plan
 
 ### Sprint 1 (Week 1-2): Launch Blockers
+
 - PRD 1: Paywall Purchase Flow
 - PRD 3: Dashboard Analytics Integration
 - Start PRD 2: Offline Support (foundation)
 
 ### Sprint 2 (Week 3-4): Core Experience
+
 - Complete PRD 2: Offline Support
 - PRD 4: Real-time Transcription
 - PRD 5: Recovery Phase Intelligence
 
 ### Sprint 3 (Week 5-6): Quality & Polish
+
 - PRD 6: Notification System
 - PRD 7: Analytics & Crash Reporting
 - PRD 8: Milestone System
 
 ### Sprint 4 (Week 7-8): Security & Launch Prep
+
 - PRD 9: Empty/Error States (finalize)
 - PRD 10: API Security
 - PRD 11: Type Safety
@@ -1825,11 +1851,13 @@ As a user recovering from injury/surgery, I want to choose from structured journ
 ## 3. Current State Analysis
 
 **What Exists:**
+
 - ✅ Free-form voice journaling
 - ✅ Basic prompt suggestions on home screen
 - ✅ Single AI response format
 
 **What's Missing:**
+
 - ❌ Structured frameworks with sequential prompts
 - ❌ Framework selection screen
 - ❌ Phase-appropriate framework suggestions
@@ -1939,10 +1967,12 @@ As a user, I want to choose which type of AI perspective responds to my journal 
 ## 3. Current State Analysis
 
 **What Exists:**
+
 - ✅ Single AI companion voice
 - ✅ Claude API integration
 
 **What's Missing:**
+
 - ❌ Multiple AI personas/perspectives
 - ❌ Perspective selection UI
 - ❌ Persona-specific system prompts
@@ -1989,7 +2019,7 @@ systemPrompt: `You are a fellow recoverer perspective - someone who
 understands the journey from personal experience. You validate that 
 this is hard, share that the feelings are normal, and offer the kind 
 of support that only someone who's been there can give. You're real, 
-not clinical.`
+not clinical.`;
 ```
 
 ### API Integration
@@ -2035,12 +2065,12 @@ As a potential subscriber, I want to see evidence that journaling actually works
 
 ### Key Statistics to Include
 
-| Claim | Use Location |
-|-------|--------------|
-| "85% report better mental health" | Paywall headline |
-| "Reduces anxiety by 30%" | Paywall benefits |
+| Claim                                  | Use Location      |
+| -------------------------------------- | ----------------- |
+| "85% report better mental health"      | Paywall headline  |
+| "Reduces anxiety by 30%"               | Paywall benefits  |
 | "40% better PT adherence with support" | Value proposition |
-| "Week 2-4 is when support fades" | Urgency messaging |
+| "Week 2-4 is when support fades"       | Urgency messaging |
 
 ### Implementation
 
@@ -2060,15 +2090,16 @@ See `MARKETING_PSYCHOLOGY.md` Section 11 for complete statistics and sources.
 
 ## Competitive Features (Post-Launch or Premium)
 
-| PRD | Feature | Effort | Impact | Priority |
-|-----|---------|--------|--------|----------|
-| 12 | Recovery Frameworks | High | Very High | P1 |
-| 13 | AI Perspectives | Medium | High | P2 |
-| 14 | Science Marketing | Low | High | P1 |
+| PRD | Feature             | Effort | Impact    | Priority |
+| --- | ------------------- | ------ | --------- | -------- |
+| 12  | Recovery Frameworks | High   | Very High | P1       |
+| 13  | AI Perspectives     | Medium | High      | P2       |
+| 14  | Science Marketing   | Low    | High      | P1       |
 
 ## Recommended Addition to Sprint Plan
 
 ### Sprint 5 (Week 9-10): Competitive Differentiation
+
 - PRD 12: Recovery Frameworks integration
 - PRD 14: Science marketing implementation
 - PRD 13: AI Perspectives (premium feature)

@@ -74,6 +74,7 @@ export const usePressAnimation = (config?: PressAnimationConfig): PressAnimation
   const handlePressIn = useCallback(() => {
     'worklet';
     if (enabled) {
+      // eslint-disable-next-line react-hooks/immutability -- Reanimated SharedValue is designed to be mutated via .value
       scale.value = withSpring(pressedScale, { damping, stiffness });
     }
   }, [enabled, pressedScale, damping, stiffness, scale]);
@@ -81,6 +82,7 @@ export const usePressAnimation = (config?: PressAnimationConfig): PressAnimation
   const handlePressOut = useCallback(() => {
     'worklet';
     if (enabled) {
+      // eslint-disable-next-line react-hooks/immutability -- Reanimated SharedValue is designed to be mutated via .value
       scale.value = withSpring(1, { damping, stiffness });
     }
   }, [enabled, damping, stiffness, scale]);

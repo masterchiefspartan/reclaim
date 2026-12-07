@@ -19,32 +19,32 @@ The comprehensive brand kit has been created at `src/theme/brandKit.ts` and inte
 
 ### Core UI Components
 
-| Component | Status | Priority | Notes |
-|-----------|--------|----------|-------|
-| HeroButton | ✅ Exists | - | Uses brand kit colors |
-| HeroCard | ✅ Exists | - | Uses warm aesthetic |
-| HeroText | ✅ Exists | - | Uses brand typography |
-| HeroInput | ✅ Exists | - | - |
-| HeroModal | ✅ Exists | - | - |
-| HeroBadge | ✅ Exists | - | - |
-| HeroAvatar | ✅ Exists | - | - |
-| HeroDivider | ✅ Exists | - | - |
-| HeroSwitch | ✅ Exists | - | - |
-| PrimaryButton | ✅ Updated | - | Added amber glow, spring animation, variants |
+| Component     | Status     | Priority | Notes                                        |
+| ------------- | ---------- | -------- | -------------------------------------------- |
+| HeroButton    | ✅ Exists  | -        | Uses brand kit colors                        |
+| HeroCard      | ✅ Exists  | -        | Uses warm aesthetic                          |
+| HeroText      | ✅ Exists  | -        | Uses brand typography                        |
+| HeroInput     | ✅ Exists  | -        | -                                            |
+| HeroModal     | ✅ Exists  | -        | -                                            |
+| HeroBadge     | ✅ Exists  | -        | -                                            |
+| HeroAvatar    | ✅ Exists  | -        | -                                            |
+| HeroDivider   | ✅ Exists  | -        | -                                            |
+| HeroSwitch    | ✅ Exists  | -        | -                                            |
+| PrimaryButton | ✅ Updated | -        | Added amber glow, spring animation, variants |
 
 ### New Components Created
 
-| Component | Status | Location |
-|-----------|--------|----------|
-| **CalendarStrip** | ✅ Complete | `src/components/calendar/CalendarStrip.tsx` |
-| **AffirmationCard** | ✅ Complete | `src/components/home/AffirmationCard.tsx` |
-| **QuickJournalCard** | ✅ Complete | `src/components/home/QuickJournalCard.tsx` |
-| **StatCard** | ✅ Complete | `src/components/home/StatCard.tsx` |
-| **AudioPlayer** | ✅ Complete | `src/components/audio/AudioPlayer.tsx` |
-| **MoodDropdown** | ✅ Complete | `src/components/common/MoodDropdown.tsx` |
-| **EntryListItem** | ✅ Complete | `src/components/journal/EntryListItem.tsx` |
-| **EmotionBars** | ✅ Complete | `src/components/journal/EmotionBars.tsx` |
-| **HighlightsList** | ✅ Complete | `src/components/journal/HighlightsList.tsx` |
+| Component            | Status      | Location                                    |
+| -------------------- | ----------- | ------------------------------------------- |
+| **CalendarStrip**    | ✅ Complete | `src/components/calendar/CalendarStrip.tsx` |
+| **AffirmationCard**  | ✅ Complete | `src/components/home/AffirmationCard.tsx`   |
+| **QuickJournalCard** | ✅ Complete | `src/components/home/QuickJournalCard.tsx`  |
+| **StatCard**         | ✅ Complete | `src/components/home/StatCard.tsx`          |
+| **AudioPlayer**      | ✅ Complete | `src/components/audio/AudioPlayer.tsx`      |
+| **MoodDropdown**     | ✅ Complete | `src/components/common/MoodDropdown.tsx`    |
+| **EntryListItem**    | ✅ Complete | `src/components/journal/EntryListItem.tsx`  |
+| **EmotionBars**      | ✅ Complete | `src/components/journal/EmotionBars.tsx`    |
+| **HighlightsList**   | ✅ Complete | `src/components/journal/HighlightsList.tsx` |
 
 ---
 
@@ -52,18 +52,18 @@ The comprehensive brand kit has been created at `src/theme/brandKit.ts` and inte
 
 ### Screens Updated
 
-| Screen | Status | Changes Made |
-|--------|--------|--------------|
-| **HomeScreen** | ✅ Complete | Calendar strip, affirmation card, quick journal cards, stat cards, entry list |
-| **JournalListScreen** | ✅ Complete | Renamed to "Journey", uses EntryListItem, improved header |
-| **EntryDetailScreen** | ✅ Complete | Title, tags, audio player, transcript, highlights, mood dropdown |
+| Screen                | Status      | Changes Made                                                                  |
+| --------------------- | ----------- | ----------------------------------------------------------------------------- |
+| **HomeScreen**        | ✅ Complete | Calendar strip, affirmation card, quick journal cards, stat cards, entry list |
+| **JournalListScreen** | ✅ Complete | Renamed to "Journey", uses EntryListItem, improved header                     |
+| **EntryDetailScreen** | ✅ Complete | Title, tags, audio player, transcript, highlights, mood dropdown              |
 
 ### Screens to Build/Update Later
 
-| Screen | Status | Priority | Notes |
-|--------|--------|----------|-------|
-| **ExploreScreen** | 🔄 Uses DashboardScreen | Medium | Framework/content discovery |
-| **ProfileScreen** | 🔄 Uses SettingsScreen | Medium | User settings and stats |
+| Screen            | Status                  | Priority | Notes                       |
+| ----------------- | ----------------------- | -------- | --------------------------- |
+| **ExploreScreen** | 🔄 Uses DashboardScreen | Medium   | Framework/content discovery |
+| **ProfileScreen** | 🔄 Uses SettingsScreen  | Medium   | User settings and stats     |
 
 ---
 

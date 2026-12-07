@@ -13,7 +13,11 @@ import type {
 // Re-export RevenueCat types for convenience
 export type { CustomerInfo, PurchasesPackage, PurchasesOffering, PurchasesStoreProduct };
 
-// Subscription plan types
+/**
+ * RevenueCat subscription plan types.
+ * Note: user.ts has a separate SubscriptionPlan type ('monthly' | 'annual' | 'trial')
+ * for legacy Firestore user profiles. This type matches RevenueCat product IDs.
+ */
 export type SubscriptionPlan = 'monthly' | 'yearly' | 'trial';
 
 // Subscription status derived from RevenueCat

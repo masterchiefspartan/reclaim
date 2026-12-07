@@ -103,10 +103,7 @@ export function validateNumber(
   }
 
   if (max !== undefined && value > max) {
-    throw new functions.https.HttpsError(
-      'invalid-argument',
-      `${fieldName} must be at most ${max}`
-    );
+    throw new functions.https.HttpsError('invalid-argument', `${fieldName} must be at most ${max}`);
   }
 
   return value;
@@ -197,10 +194,7 @@ export interface ValidatedConversationTurn {
 /**
  * Validates a conversation turn
  */
-export function validateConversationTurn(
-  turn: unknown,
-  index: number
-): ValidatedConversationTurn {
+export function validateConversationTurn(turn: unknown, index: number): ValidatedConversationTurn {
   if (!turn || typeof turn !== 'object') {
     throw new functions.https.HttpsError(
       'invalid-argument',
@@ -250,10 +244,7 @@ export function requireAppCheck(context: functions.https.CallableContext): void 
   // App Check is optional but recommended
   // Set APP_CHECK_REQUIRED=true in environment to enforce
   if (process.env.APP_CHECK_REQUIRED === 'true' && !context.app) {
-    throw new functions.https.HttpsError(
-      'failed-precondition',
-      'App Check verification failed'
-    );
+    throw new functions.https.HttpsError('failed-precondition', 'App Check verification failed');
   }
 }
 

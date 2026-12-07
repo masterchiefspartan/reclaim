@@ -391,13 +391,34 @@ export function calculateAverageRecoveryMetrics(
   });
 
   return {
-    hopeLevel: counts.hopeLevel > 0 ? Math.round((sumMetrics.hopeLevel / counts.hopeLevel) * 10) / 10 : undefined,
-    energyLevel: counts.energyLevel > 0 ? Math.round((sumMetrics.energyLevel / counts.energyLevel) * 10) / 10 : undefined,
-    fearLevel: counts.fearLevel > 0 ? Math.round((sumMetrics.fearLevel / counts.fearLevel) * 10) / 10 : undefined,
-    identityScore: counts.identityScore > 0 ? Math.round((sumMetrics.identityScore / counts.identityScore) * 10) / 10 : undefined,
-    connectionScore: counts.connectionScore > 0 ? Math.round((sumMetrics.connectionScore / counts.connectionScore) * 10) / 10 : undefined,
-    sleepQuality: counts.sleepQuality > 0 ? Math.round((sumMetrics.sleepQuality / counts.sleepQuality) * 10) / 10 : undefined,
-    painLevel: counts.painLevel > 0 ? Math.round((sumMetrics.painLevel / counts.painLevel) * 10) / 10 : undefined,
+    hopeLevel:
+      counts.hopeLevel > 0
+        ? Math.round((sumMetrics.hopeLevel / counts.hopeLevel) * 10) / 10
+        : undefined,
+    energyLevel:
+      counts.energyLevel > 0
+        ? Math.round((sumMetrics.energyLevel / counts.energyLevel) * 10) / 10
+        : undefined,
+    fearLevel:
+      counts.fearLevel > 0
+        ? Math.round((sumMetrics.fearLevel / counts.fearLevel) * 10) / 10
+        : undefined,
+    identityScore:
+      counts.identityScore > 0
+        ? Math.round((sumMetrics.identityScore / counts.identityScore) * 10) / 10
+        : undefined,
+    connectionScore:
+      counts.connectionScore > 0
+        ? Math.round((sumMetrics.connectionScore / counts.connectionScore) * 10) / 10
+        : undefined,
+    sleepQuality:
+      counts.sleepQuality > 0
+        ? Math.round((sumMetrics.sleepQuality / counts.sleepQuality) * 10) / 10
+        : undefined,
+    painLevel:
+      counts.painLevel > 0
+        ? Math.round((sumMetrics.painLevel / counts.painLevel) * 10) / 10
+        : undefined,
   };
 }
 
@@ -408,9 +429,7 @@ export function calculateMetricTrend(
   entries: JournalEntryWithInsights[],
   metricGetter: (e: JournalEntryWithInsights) => number | undefined
 ): TrendDirection {
-  const values = entries
-    .map(e => metricGetter(e))
-    .filter((v): v is number => v !== undefined);
+  const values = entries.map(e => metricGetter(e)).filter((v): v is number => v !== undefined);
 
   if (values.length < 4) return 'stable';
 
@@ -449,9 +468,7 @@ export function detectSignificantChanges(
   ];
 
   for (const metric of metrics) {
-    const values = entries
-      .map(e => metric.getter(e))
-      .filter((v): v is number => v !== undefined);
+    const values = entries.map(e => metric.getter(e)).filter((v): v is number => v !== undefined);
 
     if (values.length < 3) continue;
 
@@ -708,21 +725,20 @@ export async function buildWeeklySummary(
   const aiSummary = await aiGenerateWeeklySummary(summaryInput);
 
   // Calculate mood range
-  const moodScores = entries
-    .map(e => e.moodScore)
-    .filter((s): s is number => s !== undefined);
+  const moodScores = entries.map(e => e.moodScore).filter((s): s is number => s !== undefined);
 
-  const moodRange = moodScores.length > 0
-    ? { low: Math.min(...moodScores), high: Math.max(...moodScores) }
-    : { low: 5, high: 5 };
+  const moodRange =
+    moodScores.length > 0
+      ? { low: Math.min(...moodScores), high: Math.max(...moodScores) }
+      : { low: 5, high: 5 };
 
   // Determine dominant mood
   const moodCounts: Record<string, number> = {};
   entries.forEach(e => {
     if (e.mood) moodCounts[e.mood] = (moodCounts[e.mood] || 0) + 1;
   });
-  const dominantMood = Object.entries(moodCounts)
-    .sort(([, a], [, b]) => b - a)[0]?.[0] || 'neutral';
+  const dominantMood =
+    Object.entries(moodCounts).sort(([, a], [, b]) => b - a)[0]?.[0] || 'neutral';
 
   return {
     weekStart: weekStartStr,

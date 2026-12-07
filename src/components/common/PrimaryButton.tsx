@@ -45,10 +45,12 @@ export const PrimaryButton = ({
   }));
 
   const handlePressIn = () => {
+    // eslint-disable-next-line react-hooks/immutability -- Reanimated SharedValue is designed to be mutated via .value
     scale.value = withSpring(0.97, { damping: 20, stiffness: 400 });
   };
 
   const handlePressOut = () => {
+    // eslint-disable-next-line react-hooks/immutability -- Reanimated SharedValue is designed to be mutated via .value
     scale.value = withSpring(1, { damping: 15, stiffness: 300 });
   };
 

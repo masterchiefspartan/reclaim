@@ -32,12 +32,7 @@ export interface ProcessingError {
 // Mood & Sentiment Types
 // ============================================
 
-export type MoodLevel =
-  | 'very_sad'
-  | 'sad'
-  | 'neutral'
-  | 'happy'
-  | 'very_happy';
+export type MoodLevel = 'very_sad' | 'sad' | 'neutral' | 'happy' | 'very_happy';
 
 export type SentimentType = 'positive' | 'neutral' | 'negative';
 
@@ -438,7 +433,10 @@ export const MOOD_EMOJIS: Record<MoodLevel, string> = {
   very_happy: '✨',
 };
 
-export const RECOVERY_PHASE_INFO: Record<RecoveryPhase, { name: string; description: string; weekRange: string }> = {
+export const RECOVERY_PHASE_INFO: Record<
+  RecoveryPhase,
+  { name: string; description: string; weekRange: string }
+> = {
   acute: {
     name: 'Acute Recovery',
     description: 'Focus on rest and pain management',

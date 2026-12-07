@@ -149,7 +149,9 @@ export const RateLimiters = {
  * Clean up old rate limit records (run periodically)
  * Call this from a scheduled function to prevent unbounded storage growth
  */
-export async function cleanupRateLimits(olderThanMs: number = 24 * 60 * 60 * 1000): Promise<number> {
+export async function cleanupRateLimits(
+  olderThanMs: number = 24 * 60 * 60 * 1000
+): Promise<number> {
   const db = admin.firestore();
   const collection = db.collection(DEFAULT_COLLECTION);
   const cutoff = new Date(Date.now() - olderThanMs);

@@ -58,7 +58,7 @@ You never minimize their struggles or use toxic positivity.`,
 celebrate effort and consistency, and help them see their progress in concrete terms. 
 You're action-oriented but never pushy. You believe in their ability to improve.`,
 
-  'therapist': `You are a therapist-like perspective. You help them explore their thoughts and 
+  therapist: `You are a therapist-like perspective. You help them explore their thoughts and 
 feelings more deeply. You ask thoughtful questions, reflect patterns back to them, and help 
 them understand themselves better. You're curious, never judgmental.`,
 
@@ -207,7 +207,7 @@ Keep responses under 3 paragraphs. Be specific to what they said.`;
     if (frameworkContext?.promptResponses && frameworkContext.promptResponses.length > 0) {
       userPrompt = `Framework: ${frameworkContext.frameworkName || 'Guided Journal'}\n\n`;
       userPrompt += 'Their responses to the guided prompts:\n\n';
-      
+
       frameworkContext.promptResponses.forEach((pr, idx) => {
         userPrompt += `Question ${idx + 1}: "${pr.promptText}"\n`;
         userPrompt += `Response: "${pr.response}"\n\n`;
@@ -220,7 +220,8 @@ Keep responses under 3 paragraphs. Be specific to what they said.`;
       userPrompt += `Context:\n${contextParts.join('\n')}\n\n`;
     }
 
-    userPrompt += 'Respond with empathy. Acknowledge their feelings, recognize any progress (mental or physical), and offer warm encouragement.';
+    userPrompt +=
+      'Respond with empathy. Acknowledge their feelings, recognize any progress (mental or physical), and offer warm encouragement.';
 
     const anthropic = getAnthropicClient();
     const message = await anthropic.messages.create({

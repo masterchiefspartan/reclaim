@@ -187,27 +187,6 @@ export const CompactPerspectiveSelector: React.FC<CompactPerspectiveSelectorProp
 // ============================================================================
 
 const styles = StyleSheet.create({
-  container: {
-    marginVertical: 16,
-  },
-  header: {
-    marginBottom: 12,
-    paddingHorizontal: 16,
-  },
-  title: {
-    color: '#2C3E50',
-    fontSize: 18,
-    fontWeight: '600',
-    marginBottom: 4,
-  },
-  subtitle: {
-    color: '#7F8C8D',
-    fontSize: 14,
-  },
-  scrollContent: {
-    gap: 12,
-    paddingHorizontal: 12,
-  },
   card: {
     backgroundColor: '#FFFFFF',
     borderColor: 'transparent',
@@ -220,55 +199,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.05,
     shadowRadius: 3,
     width: 140,
-  },
-  selectedCard: {
-    borderWidth: 2,
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-  },
-  iconContainer: {
-    alignItems: 'center',
-    borderRadius: 12,
-    height: 48,
-    justifyContent: 'center',
-    marginBottom: 12,
-    width: 48,
-  },
-  perspectiveName: {
-    color: '#2C3E50',
-    fontSize: 15,
-    fontWeight: '600',
-    marginBottom: 4,
-  },
-  perspectiveDescription: {
-    color: '#7F8C8D',
-    fontSize: 12,
-    lineHeight: 16,
-  },
-  lockBadge: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 4,
-    marginTop: 8,
-  },
-  lockText: {
-    color: '#7F8C8D',
-    fontSize: 11,
-  },
-  selectedBadge: {
-    alignItems: 'center',
-    borderRadius: 11,
-    height: 22,
-    justifyContent: 'center',
-    position: 'absolute',
-    right: 8,
-    top: 8,
-    width: 22,
-  },
-  // Compact styles
-  compactScroll: {
-    gap: 8,
-    paddingHorizontal: 16,
   },
   compactChip: {
     alignItems: 'center',
@@ -288,6 +218,75 @@ const styles = StyleSheet.create({
     color: '#7F8C8D',
     fontSize: 13,
     fontWeight: '500',
+  },
+  compactScroll: {
+    gap: 8,
+    paddingHorizontal: 16,
+  },
+  container: {
+    marginVertical: 16,
+  },
+  header: {
+    marginBottom: 12,
+    paddingHorizontal: 16,
+  },
+  iconContainer: {
+    alignItems: 'center',
+    borderRadius: 12,
+    height: 48,
+    justifyContent: 'center',
+    marginBottom: 12,
+    width: 48,
+  },
+  lockBadge: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 4,
+    marginTop: 8,
+  },
+  lockText: {
+    color: '#7F8C8D',
+    fontSize: 11,
+  },
+  perspectiveDescription: {
+    color: '#7F8C8D',
+    fontSize: 12,
+    lineHeight: 16,
+  },
+  perspectiveName: {
+    color: '#2C3E50',
+    fontSize: 15,
+    fontWeight: '600',
+    marginBottom: 4,
+  },
+  scrollContent: {
+    gap: 12,
+    paddingHorizontal: 12,
+  },
+  selectedBadge: {
+    alignItems: 'center',
+    borderRadius: 11,
+    height: 22,
+    justifyContent: 'center',
+    position: 'absolute',
+    right: 8,
+    top: 8,
+    width: 22,
+  },
+  selectedCard: {
+    borderWidth: 2,
+    shadowOpacity: 0.1,
+    shadowRadius: 6,
+  },
+  subtitle: {
+    color: '#7F8C8D',
+    fontSize: 14,
+  },
+  title: {
+    color: '#2C3E50',
+    fontSize: 18,
+    fontWeight: '600',
+    marginBottom: 4,
   },
 });
 

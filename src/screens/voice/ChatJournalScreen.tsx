@@ -215,7 +215,7 @@ export const ChatJournalScreen: React.FC = () => {
       // Navigate to see the AI response (or we could fetch it here)
       // For now, go to Processing which will show the AI response
       navigation.replace('Processing', { entryId });
-    } catch (_error) {
+    } catch {
       // Add error message
       const errorMessage: Message = {
         id: `error-${Date.now()}`,

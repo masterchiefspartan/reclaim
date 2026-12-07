@@ -5,7 +5,7 @@
  * Inspired by Mindsera's mental models but tailored for physical recovery.
  */
 
-import { MoodLevel } from './journal';
+import { MoodLevel, ExtractedDataPoint } from './journal';
 
 // Use simplified phase names for framework triggers (mapped from journal.ts RecoveryPhase)
 export type FrameworkRecoveryPhase = 'early' | 'active' | 'late' | 'maintenance';
@@ -100,12 +100,14 @@ export interface PromptResponse {
   duration?: number; // seconds of audio
 }
 
-export interface ExtractedDataPoint {
-  key: string;
-  value: string | number | boolean;
-  confidence: number; // 0-1, how confident AI is in extraction
-}
+// Re-export ExtractedDataPoint from journal.ts (single source of truth)
+export type { ExtractedDataPoint };
 
+/**
+ * Framework-specific entry data (schema definition).
+ * Note: journal.ts has its own FrameworkEntryData that extends this
+ * with perspective fields (perspectiveId, perspectiveName).
+ */
 export interface FrameworkEntryData {
   frameworkId: FrameworkId;
   frameworkName: string;

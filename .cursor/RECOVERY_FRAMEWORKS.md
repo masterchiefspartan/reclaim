@@ -3,6 +3,7 @@
 **Purpose:** Structured journaling templates that guide users through specific recovery challenges, inspired by Mindsera's mental models but tailored for physical recovery journeys.
 
 **Why This Matters:**
+
 - Reduces "blank page" anxiety
 - Ensures consistent, useful data for insights
 - Creates a "mental workout" feeling (value)
@@ -25,14 +26,18 @@
 ## 1. Framework Philosophy
 
 ### From Mindsera: Mental Models
+
 Mindsera uses frameworks like "First Principles Thinking" and "Ikigai" to structure reflection. These work because:
+
 - They provide a **proven structure** for thinking
 - They feel like you're getting **expert guidance**
 - They produce **actionable insights**
 - They're **repeatable** with different results each time
 
 ### For RecoverVoice: Recovery Models
+
 Our frameworks must:
+
 - Address **specific recovery challenges** (pain, isolation, fear, motivation)
 - Work with **voice input** (conversational prompts)
 - Produce data for **pattern detection**
@@ -44,23 +49,27 @@ Our frameworks must:
 ## 2. Core Recovery Frameworks
 
 ### Framework 1: Daily Recovery Check-In
+
 **Purpose:** Quick daily status assessment (the "default" framework)
 **Duration:** 2-3 minutes
 **Best For:** Daily habit, consistent tracking
 
 **Prompts:**
+
 1. "How does your body feel today compared to yesterday?"
 2. "On a scale of 1-10, what's your pain level right now?"
 3. "What emotion best describes your recovery mindset today?"
 4. "What's one small win from the last 24 hours?"
 
 **Data Captured:**
+
 - Pain level (1-10)
 - Body comparison (better/same/worse)
 - Primary emotion
 - Daily win
 
 **AI Response Focus:**
+
 - Validate the current state
 - Reference recent trends ("Your pain is down from 7 to 5 this week")
 - Celebrate the small win
@@ -69,12 +78,14 @@ Our frameworks must:
 ---
 
 ### Framework 2: Pain Processing Protocol
+
 **Purpose:** Work through difficult pain days with structure
 **Duration:** 5-7 minutes
 **Best For:** High pain days, frustration moments
 **Trigger:** Can be suggested when user reports high pain
 
 **Prompts:**
+
 1. "Describe where you feel the pain and what kind of pain it is."
 2. "What were you doing when the pain increased? Or did it come without warning?"
 3. "How is this pain affecting your mood and thoughts right now?"
@@ -82,6 +93,7 @@ Our frameworks must:
 5. "What do you need right now - rest, distraction, comfort, or something else?"
 
 **Data Captured:**
+
 - Pain location and type
 - Pain trigger (activity/random)
 - Emotional impact
@@ -89,6 +101,7 @@ Our frameworks must:
 - Current need
 
 **AI Response Focus:**
+
 - Acknowledge the difficulty without minimizing
 - Remind them of strategies that worked before (from history)
 - Validate that pain affects mood (it's normal)
@@ -98,12 +111,14 @@ Our frameworks must:
 ---
 
 ### Framework 3: PT Session Reflection
+
 **Purpose:** Process physical therapy appointments
 **Duration:** 3-5 minutes
 **Best For:** Immediately after PT sessions
 **Trigger:** Can be scheduled around PT appointment times
 
 **Prompts:**
+
 1. "How did your PT session go today - what did you work on?"
 2. "What felt challenging or frustrating during the session?"
 3. "What progress did your PT notice, even if small?"
@@ -111,6 +126,7 @@ Our frameworks must:
 5. "What's one thing you want to remember from today's session?"
 
 **Data Captured:**
+
 - Session content
 - Challenges faced
 - Progress noted (by PT)
@@ -118,6 +134,7 @@ Our frameworks must:
 - Key takeaway
 
 **AI Response Focus:**
+
 - Acknowledge the effort it takes to show up
 - Highlight the progress noted
 - Validate frustration if present
@@ -127,12 +144,14 @@ Our frameworks must:
 ---
 
 ### Framework 4: Fear & Worry Inventory
+
 **Purpose:** Name and process recovery fears
 **Duration:** 5-8 minutes
 **Best For:** Anxious moments, pre-appointment anxiety, setback fears
 **Trigger:** Detected anxiety patterns, user request
 
 **Prompts:**
+
 1. "What worry or fear is weighing on you most right now about your recovery?"
 2. "When you imagine this fear coming true, what would actually happen?"
 3. "What evidence do you have that this fear might NOT come true?"
@@ -140,6 +159,7 @@ Our frameworks must:
 5. "What's one small thing you could do to feel more in control?"
 
 **Data Captured:**
+
 - Primary fear
 - Worst case scenario (explicit)
 - Counter-evidence
@@ -147,6 +167,7 @@ Our frameworks must:
 - Action step
 
 **AI Response Focus:**
+
 - Normalize the fear (common in recovery)
 - Gently examine the evidence
 - Reflect their own wisdom back to them
@@ -156,12 +177,14 @@ Our frameworks must:
 ---
 
 ### Framework 5: Support Network Audit
+
 **Purpose:** Assess and strengthen support systems
 **Duration:** 5-7 minutes
 **Best For:** Feeling isolated, Week 3-4 (when support fades)
 **Trigger:** Isolation mentions, mid-recovery phase
 
 **Prompts:**
+
 1. "Who has been most supportive of your recovery so far?"
 2. "Is there anyone you wish was more present or understanding?"
 3. "What kind of support do you need most right now - practical help, emotional support, or just someone to listen?"
@@ -169,6 +192,7 @@ Our frameworks must:
 5. "What's one way you've been supporting yourself through this?"
 
 **Data Captured:**
+
 - Key supporters
 - Support gaps
 - Support needs
@@ -176,6 +200,7 @@ Our frameworks must:
 - Self-support recognition
 
 **AI Response Focus:**
+
 - Acknowledge the isolation is real
 - Celebrate the support they do have
 - Validate that needs change during recovery
@@ -185,12 +210,14 @@ Our frameworks must:
 ---
 
 ### Framework 6: Progress & Gratitude Review
+
 **Purpose:** Combat "recovery feels invisible" with evidence
 **Duration:** 4-6 minutes
 **Best For:** Weekly review, motivation boost, after milestones
 **Trigger:** Weekly cadence, motivation dips
 
 **Prompts:**
+
 1. "Think back to one week ago - what can you do now that you couldn't do then?"
 2. "What moment this week made you feel proud, even briefly?"
 3. "What's something your body did this week that surprised you?"
@@ -198,6 +225,7 @@ Our frameworks must:
 5. "What are you looking forward to being able to do as you heal?"
 
 **Data Captured:**
+
 - Weekly progress (specific)
 - Pride moment
 - Body surprise
@@ -205,6 +233,7 @@ Our frameworks must:
 - Future vision
 
 **AI Response Focus:**
+
 - Reflect their progress back clearly
 - Celebrate the pride moment
 - Marvel at the body's healing ability
@@ -214,12 +243,14 @@ Our frameworks must:
 ---
 
 ### Framework 7: Identity & Meaning Making
+
 **Purpose:** Process identity shifts during recovery
 **Duration:** 7-10 minutes
 **Best For:** Athletes, workers whose identity is affected, longer recoveries
 **Trigger:** Identity-related mentions, career/sport concerns
 
 **Prompts:**
+
 1. "How has this injury or recovery changed how you see yourself?"
 2. "What parts of your identity feel threatened or lost right now?"
 3. "What has this experience revealed about your strength or character?"
@@ -227,6 +258,7 @@ Our frameworks must:
 5. "What new understanding or appreciation has come from this difficult time?"
 
 **Data Captured:**
+
 - Identity changes
 - Perceived losses
 - Discovered strengths
@@ -234,6 +266,7 @@ Our frameworks must:
 - Meaning found
 
 **AI Response Focus:**
+
 - Honor the losses and identity shifts
 - Reflect their discovered strengths
 - Connect current struggle to future growth
@@ -259,7 +292,7 @@ interface RecoveryFramework {
   };
   icon: string; // icon name
   color: string; // theme color
-  
+
   // When to suggest this framework
   triggers: {
     phases?: RecoveryPhase[]; // Week ranges
@@ -267,10 +300,10 @@ interface RecoveryFramework {
     keywords?: string[]; // detected in recent entries
     schedule?: 'daily' | 'weekly' | 'post-pt' | 'on-demand';
   };
-  
+
   // The prompts themselves
   prompts: FrameworkPrompt[];
-  
+
   // AI response guidance
   aiGuidance: {
     tone: string;
@@ -278,7 +311,7 @@ interface RecoveryFramework {
     avoidTopics: string[];
     historyReferences: boolean; // should AI reference past entries?
   };
-  
+
   // Data to extract for analytics
   dataPoints: DataPointDefinition[];
 }
@@ -314,19 +347,19 @@ const dailyCheckIn: RecoveryFramework = {
   duration: { min: 2, max: 3 },
   icon: 'sun',
   color: '#4A90E2',
-  
+
   triggers: {
     schedule: 'daily',
     phases: ['early', 'active', 'late'],
   },
-  
+
   prompts: [
     {
       id: 'body-comparison',
       order: 1,
-      text: "How does your body feel today compared to yesterday?",
-      voicePrompt: "Start by telling me how your body feels today compared to yesterday.",
-      followUp: "Can you say more about what feels different?",
+      text: 'How does your body feel today compared to yesterday?',
+      voicePrompt: 'Start by telling me how your body feels today compared to yesterday.',
+      followUp: 'Can you say more about what feels different?',
       dataPoint: 'bodyComparison',
       required: true,
     },
@@ -341,8 +374,8 @@ const dailyCheckIn: RecoveryFramework = {
     {
       id: 'primary-emotion',
       order: 3,
-      text: "What emotion best describes your recovery mindset today?",
-      voicePrompt: "What emotion would you say best describes your mindset about recovery today?",
+      text: 'What emotion best describes your recovery mindset today?',
+      voicePrompt: 'What emotion would you say best describes your mindset about recovery today?',
       dataPoint: 'primaryEmotion',
       required: true,
     },
@@ -351,12 +384,12 @@ const dailyCheckIn: RecoveryFramework = {
       order: 4,
       text: "What's one small win from the last 24 hours?",
       voicePrompt: "And finally, what's one small win you can point to from the last 24 hours?",
-      followUp: "Even tiny victories count - anything at all?",
+      followUp: 'Even tiny victories count - anything at all?',
       dataPoint: 'dailyWin',
       required: true,
     },
   ],
-  
+
   aiGuidance: {
     tone: 'warm, encouraging, validating',
     focusAreas: [
@@ -365,14 +398,10 @@ const dailyCheckIn: RecoveryFramework = {
       'Celebrate the daily win genuinely',
       'Set positive intention for tomorrow',
     ],
-    avoidTopics: [
-      'Comparisons to others',
-      'Pressure to feel better',
-      'Medical advice',
-    ],
+    avoidTopics: ['Comparisons to others', 'Pressure to feel better', 'Medical advice'],
     historyReferences: true,
   },
-  
+
   dataPoints: [
     {
       key: 'bodyComparison',
@@ -411,6 +440,7 @@ const dailyCheckIn: RecoveryFramework = {
 Each framework should have tailored AI behavior. Here are the system prompt additions:
 
 #### Daily Check-In AI Guidance:
+
 ```
 For Daily Recovery Check-In responses:
 - Keep response concise (2 paragraphs max)
@@ -421,6 +451,7 @@ For Daily Recovery Check-In responses:
 ```
 
 #### Pain Processing AI Guidance:
+
 ```
 For Pain Processing Protocol responses:
 - Acknowledge the pain is real and difficult first
@@ -432,6 +463,7 @@ For Pain Processing Protocol responses:
 ```
 
 #### PT Session Reflection AI Guidance:
+
 ```
 For PT Session Reflection responses:
 - Acknowledge the effort to show up (PT is hard)
@@ -443,6 +475,7 @@ For PT Session Reflection responses:
 ```
 
 #### Fear & Worry Inventory AI Guidance:
+
 ```
 For Fear & Worry Inventory responses:
 - Normalize that fear is part of recovery
@@ -454,6 +487,7 @@ For Fear & Worry Inventory responses:
 ```
 
 #### Support Network Audit AI Guidance:
+
 ```
 For Support Network Audit responses:
 - Acknowledge isolation is real and hard
@@ -465,6 +499,7 @@ For Support Network Audit responses:
 ```
 
 #### Progress & Gratitude Review AI Guidance:
+
 ```
 For Progress & Gratitude Review responses:
 - Reflect their progress back clearly and specifically
@@ -476,6 +511,7 @@ For Progress & Gratitude Review responses:
 ```
 
 #### Identity & Meaning Making AI Guidance:
+
 ```
 For Identity & Meaning Making responses:
 - Honor the losses and identity shifts without rushing past them
@@ -491,21 +527,25 @@ For Identity & Meaning Making responses:
 ## 5. Phase-Specific Framework Recommendations
 
 ### Early Recovery (Weeks 1-2)
+
 **Primary:** Daily Check-In, Pain Processing Protocol
 **Secondary:** Support Network Audit
 **Avoid:** Identity & Meaning Making (too early, still in shock)
 
 ### Active Recovery (Weeks 3-6)
+
 **Primary:** Daily Check-In, PT Session Reflection, Fear & Worry Inventory
 **Secondary:** Support Network Audit (especially Week 3-4)
 **Introduce:** Progress & Gratitude Review (weekly)
 
 ### Late Recovery (Weeks 7-12)
+
 **Primary:** Daily Check-In, Progress & Gratitude Review
 **Secondary:** Identity & Meaning Making, PT Session Reflection
 **Focus:** Future visioning, meaning making
 
 ### Extended Recovery (12+ weeks)
+
 **All frameworks available**
 **Emphasis:** Identity & Meaning Making, Progress & Gratitude Review
 **Reduced:** Pain Processing (hopefully less needed)
@@ -562,6 +602,7 @@ interface FrameworkEntry extends JournalEntry {
 ### Analytics Integration
 
 Framework data enables powerful analytics:
+
 - Pain trends over time (from daily check-ins)
 - PT progress tracking
 - Fear pattern detection
@@ -574,39 +615,39 @@ Framework data enables powerful analytics:
 ```typescript
 function suggestFramework(user: User, recentEntries: JournalEntry[]): RecoveryFramework[] {
   const suggestions: RecoveryFramework[] = [];
-  
+
   // Always include daily check-in
   suggestions.push(frameworks.dailyCheckIn);
-  
+
   // Check recovery phase
   const phase = calculateRecoveryPhase(user.surgeryDate);
-  
+
   // Check recent pain levels
   const recentPain = getAveragePainLevel(recentEntries, 3); // last 3 days
   if (recentPain > 6) {
     suggestions.unshift(frameworks.painProcessing); // Prioritize
   }
-  
+
   // Check for PT day
   if (isTodayPTDay(user)) {
     suggestions.push(frameworks.ptReflection);
   }
-  
+
   // Check for isolation patterns (Week 3-4)
   if (phase === 'active' && detectIsolationMentions(recentEntries)) {
     suggestions.push(frameworks.supportAudit);
   }
-  
+
   // Weekly progress review
   if (shouldShowWeeklyReview(user)) {
     suggestions.push(frameworks.progressGratitude);
   }
-  
+
   // Detect anxiety patterns
   if (detectAnxietyPatterns(recentEntries)) {
     suggestions.push(frameworks.fearInventory);
   }
-  
+
   return suggestions.slice(0, 4); // Show top 4
 }
 ```
@@ -615,22 +656,23 @@ function suggestFramework(user: User, recentEntries: JournalEntry[]): RecoveryFr
 
 ## Quick Reference: Framework Selection Guide
 
-| If User Is Feeling... | Suggest Framework |
-|----------------------|-------------------|
-| Starting their day | Daily Check-In |
-| High pain | Pain Processing Protocol |
-| Post-PT appointment | PT Session Reflection |
-| Anxious/worried | Fear & Worry Inventory |
-| Lonely/isolated | Support Network Audit |
-| Unmotivated | Progress & Gratitude Review |
-| Lost/identity crisis | Identity & Meaning Making |
-| Just wants to talk | Free Journal |
+| If User Is Feeling... | Suggest Framework           |
+| --------------------- | --------------------------- |
+| Starting their day    | Daily Check-In              |
+| High pain             | Pain Processing Protocol    |
+| Post-PT appointment   | PT Session Reflection       |
+| Anxious/worried       | Fear & Worry Inventory      |
+| Lonely/isolated       | Support Network Audit       |
+| Unmotivated           | Progress & Gratitude Review |
+| Lost/identity crisis  | Identity & Meaning Making   |
+| Just wants to talk    | Free Journal                |
 
 ---
 
 ## Future Framework Ideas
 
 As we learn from usage, consider adding:
+
 - **Sleep & Recovery** - For those struggling with rest
 - **Medication Reflection** - Processing medication changes
 - **Setback Processing** - When recovery has a setback

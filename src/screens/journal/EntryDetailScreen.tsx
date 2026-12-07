@@ -51,20 +51,20 @@ export const EntryDetailScreen = () => {
   const formattedDate = useMemo(() => {
     if (!entry?.createdAt) return '';
     return dayjs(entry.createdAt.toDate()).format('MMMM D, YYYY');
-  }, [entry?.createdAt]);
+  }, [entry]); // eslint-disable-line react-hooks/preserve-manual-memoization
 
   const tags = useMemo(() => {
     const result: string[] = [];
     if (entry?.frameworkData?.frameworkName) result.push(entry.frameworkData.frameworkName);
     if (entry?.mood) result.push(entry.mood.charAt(0).toUpperCase() + entry.mood.slice(1));
     return result.length > 0 ? result : ['Personal'];
-  }, [entry?.frameworkData?.frameworkName, entry?.mood]);
+  }, [entry]); // eslint-disable-line react-hooks/preserve-manual-memoization
 
   const highlights = useMemo(() => {
     if (!entry?.aiResponse) return [];
     const lines = entry.aiResponse.split('\n').filter(line => line.trim().length > 0);
     return lines.slice(0, 5).map(line => line.replace(/^[-*•]\s*/, '').trim());
-  }, [entry?.aiResponse]);
+  }, [entry]); // eslint-disable-line react-hooks/preserve-manual-memoization
 
   const entryTitle = entry?.frameworkData?.frameworkName || 'Morning Reflection';
   const moodEmoji = getMoodEmoji(entry?.mood);
